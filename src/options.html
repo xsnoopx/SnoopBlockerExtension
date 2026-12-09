@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snoop Blocker — Opções</title>
+<link rel="stylesheet" href="options.css">
+  <link rel="icon" href="assets/snoop-mark.png">
+</head>
+<body data-tab="general">
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo logo-sm" aria-hidden="true"><img src="assets/snoop-mark.png" alt=""></span>
+      <div>
+        <strong>Snoop Blocker</strong>
+        <small>Privacy console</small>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="pill" id="quota">quota —</span>
+      <span class="pill" id="version">v1.0.11</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <div class="hero-logo" aria-hidden="true">
+        <img src="assets/snoop-icon.png" alt="">
+      </div>
+      <p class="eyebrow">Bem-vindo ao</p>
+      <h1 class="hero-title">SNOOP <span>BLOCKER</span></h1>
+      <p class="hero-sub">Privacidade sem ruído. Controle listas, filtros e a ponte de IA em um único painel.</p>
+    </section>
+
+    <header class="top">
+      <div>
+        <h1 id="page-title">Geral</h1>
+        <p id="page-sub">Estado do bloqueador e sites liberados.</p>
+      </div>
+    </header>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- GERAL -->
+    <section class="tab active" id="tab-general">
+      <div class="card">
+        <div class="row">
+          <div>
+            <h2>Bloqueador global</h2>
+            <p class="muted">Liga ou desliga o bloqueio em <b>todos</b> os sites. Para um site específico, use o switch <b>Neste site</b> no popup.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="global-toggle"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Sites sempre liberados</h2>
+        <p class="muted">Um domínio por linha. Nada é bloqueado nesses sites (nem cosméticos, nem scriptlets).</p>
+        <textarea id="allowlist" rows="6" spellcheck="false" placeholder="banco.com.br&#10;meusite.local"></textarea>
+        <div class="row end">
+          <button class="btn" id="save-allowlist">Salvar lista</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Sites desativados</h2>
+        <p class="muted">Desliga o bloqueio só nesse domínio. O resto dos sites continua protegido.</p>
+        <div class="row">
+          <input id="site-input" type="text" placeholder="exemplo.com.br" spellcheck="false" style="flex:1">
+          <button class="btn" id="site-disable">Desativar site</button>
+        </div>
+        <div id="disabled-sites" class="chips"></div>
+        <p class="muted small">Você também pode usar o switch “Neste site” no popup enquanto navega.</p>
+      </div>
+
+      <div class="card">
+        <h2>Sites bloqueados</h2>
+        <p class="muted">O site não abre: a navegação é barrada de verdade, inclusive dentro de iframes. Vale para o domínio e todos os subdomínios.</p>
+        <div class="row">
+          <input id="block-input" type="text" placeholder="exemplo.com.br" spellcheck="false" style="flex:1">
+          <button class="btn danger" id="site-block">Bloquear site</button>
+        </div>
+        <div id="blocked-sites" class="chips"></div>
+        <div class="row" style="margin-top:4px">
+          <div style="flex:1">
+            <b>Fechar a aba na hora</b>
+            <p class="muted small">A aba desaparece antes do site carregar, sem página de aviso. Se ela for a única da janela, mostramos o aviso para não fechar a janela.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="blocked-close"><span class="slider"></span></label>
+        </div>
+        <p class="muted small">Tem prioridade sobre a allowlist e sobre o bloqueador global — é um corte definitivo até você remover daqui. No modo fechar a aba some; no modo aviso aparece a página com o botão “Desbloquear”.</p>
+      </div>
+
+
+      <div class="card opt-donate">
+        <h2 class="opt-donate-title">APOIE O PROJETO</h2>
+        <p class="muted">Os apps são gratuitos. Se quiser ajudar a manter o servidor no ar, qualquer valor faz diferença.</p>
+        <div class="opt-donate-row">
+          <img class="opt-donate-qr" src="assets/qr-pix.png" alt="QR Code do Pix" width="132" height="132">
+          <div class="opt-donate-actions">
+            <button class="btn primary" id="donate-pix" type="button">💜 Doar agora</button>
+            <button class="btn opt-donate-gold" id="donate-copy" type="button">Copiar código Pix</button>
+          </div>
+        </div>
+        <p class="muted small">Chave: <b>xsnoopx@msn.com</b> · qualquer valor · obrigado!</p>
+        <div class="opt-donate-foot">
+          <button class="btn" id="donate-discord" type="button">💬 Falar no Discord</button>
+          <span class="opt-donate-status" id="donate-status"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Backup</h2>
+        <p class="muted">Exporta/importa configurações, filtros e o estado da ponte de IA.</p>
+        <div class="row">
+          <button class="btn" id="export">Exportar JSON</button>
+          <label class="btn file">Importar JSON<input type="file" id="import" accept="application/json" hidden></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTAS -->
+    <section class="tab" id="tab-lists">
+      <div class="card">
+        <h2>Snoop List</h2>
+        <p class="muted">
+          A <b>Snoop List</b> única já contém base, core, extras e HaGeZi PRO, sem duplicatas.
+          O Chrome recusa um ruleset único acima de ~237 mil regras. A <b>Snoop List</b> usa 236.986 e fica ativa por padrão.
+        </p>
+        <div id="rulesets" class="rulesets"></div>
+        <div class="row end">
+          <button class="btn primary" id="enable-all">Ativar Snoop List</button>
+        </div>
+        <p class="muted small" id="quota-note"></p>
+      </div>
+
+      <div class="card">
+        <h2>Minhas listas</h2>
+        <p class="muted">
+          Adicione listas de filtros pessoais por URL ou cole o conteúdo. Elas entram nas regras
+          dinâmicas junto com os filtros personalizados (limite de 30.000 regras no total).
+        </p>
+        <div class="grid2">
+          <label class="field">
+            <span>Nome (opcional)</span>
+            <input id="pl-name" type="text" maxlength="100" placeholder="Minha lista">
+          </label>
+          <label class="field">
+            <span>URL da lista</span>
+            <input id="pl-url" type="url" placeholder="https://exemplo.com/lista.txt">
+          </label>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="pl-add-url">Adicionar por URL</button>
+          <button class="btn" id="pl-refresh-all">Atualizar todas</button>
+        </div>
+        <label class="field">
+          <span>Ou cole o conteúdo da lista</span>
+          <textarea id="pl-text" rows="5" spellcheck="false" placeholder="||ads.exemplo.com^&#10;exemplo.com##.promo"></textarea>
+        </label>
+        <div class="row end">
+          <button class="btn" id="pl-add-text">Adicionar lista colada</button>
+        </div>
+        <div id="personal-lists" class="personal-lists"></div>
+        <p class="muted small" id="personal-status"></p>
+      </div>
+
+      <div class="card">
+        <h2>Fontes compiladas</h2>
+        <div id="sources" class="sources"></div>
+      </div>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="tab" id="tab-filters">
+      <div class="card">
+        <h2>Filtros de rede</h2>
+        <p class="muted">Sintaxe uBlock/AdGuard/EasyList. Aplicados como regras dinâmicas (até 30.000).</p>
+        <textarea id="custom-filters" rows="10" spellcheck="false" placeholder="||ads.exemplo.com^&#10;@@||meusite.com^$script"></textarea>
+      </div>
+
+      <div class="card">
+        <h2>Filtros cosméticos</h2>
+        <p class="muted">Um por linha, ex.: <code>exemplo.com##.banner</code> ou <code>##.promo</code>.</p>
+        <textarea id="custom-cosmetic" rows="6" spellcheck="false" placeholder="exemplo.com##.ad-wrap"></textarea>
+        <div class="row end">
+          <button class="btn primary" id="save-filters">Salvar e compilar</button>
+        </div>
+        <pre id="filter-result" class="result"></pre>
+      </div>
+
+      <div class="card">
+        <h2>Ajuda rápida</h2>
+        <ul class="help">
+          <li><code>||dominio.com^</code> bloqueia o domínio inteiro.</li>
+          <li><code>||dominio.com^$script,third-party</code> só scripts de terceiros.</li>
+          <li><code>@@||dominio.com^</code> libera (exceção).</li>
+          <li><code>$important</code> vence exceções comuns.</li>
+          <li><code>dominio.com##.classe</code> esconde o elemento.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- IA -->
+    <section class="tab" id="tab-ai">
+      <div class="card">
+        <h2>Ponte de IA</h2>
+        <p class="muted">
+          Um servidor local (loopback) que qualquer IA pode ler e editar. O Snoop sincroniza filtros,
+          cosméticos, allowlist e rulesets. O servidor de exemplo está em <code>ai/bridge-server.js</code>.
+        </p>
+        <label class="field">
+          <span>URL da ponte</span>
+          <input id="bridge-url" type="url" placeholder="http://127.0.0.1:8765/snoop.json">
+        </label>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="bridge-auto"> Sincronizar a cada 15 min</label>
+          <label class="check"><input type="checkbox" id="allow-remote"> Permitir host remoto</label>
+        </div>
+        <div class="row end">
+          <button class="btn" id="save-bridge">Salvar</button>
+          <button class="btn primary" id="sync-bridge">Sincronizar agora</button>
+        </div>
+        <pre id="bridge-status" class="result"></pre>
+      </div>
+
+      <div class="card">
+        <h2>Aplicar JSON manualmente</h2>
+        <p class="muted">Útil para colar o resultado de uma IA sem servidor.</p>
+        <textarea id="bridge-json" rows="10" spellcheck="false">{
+  "filters": ["||ads.exemplo.com^"],
+  "cosmetic": ["exemplo.com##.promo"],
+  "allowlist": [],
+  "enableRulesets": ["snoop"],
+  "disableRulesets": []
+}</textarea>
+        <div class="row end">
+          <button class="btn" id="insert-schema">Colar exemplo</button>
+          <button class="btn primary" id="apply-json">Aplicar JSON</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Estado atual da ponte</h2>
+        <pre id="bridge-state" class="result"></pre>
+        <div class="row end">
+          <button class="btn" id="export-bridge">Exportar estado</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVANÇADO -->
+    <section class="tab" id="tab-advanced">
+      <div class="card">
+        <h2>Diagnóstico</h2>
+        <pre id="diagnostics" class="result"></pre>
+        <div class="row end">
+          <button class="btn" id="refresh-diag">Atualizar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Manutenção</h2>
+        <p class="muted">Ações destrutivas. Não há como desfazer.</p>
+        <div class="row">
+          <button class="btn danger" id="clear-filters">Limpar filtros personalizados</button>
+          <button class="btn danger" id="reset-all">Redefinir tudo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="Navegação">
+    <button class="nav active" data-tab="general">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+      <span>Início</span>
+    </button>
+    <button class="nav" data-tab="lists">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>Listas</span>
+    </button>
+    <button class="nav" data-tab="filters">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+      <span>Filtros</span>
+    </button>
+    <button class="nav" data-tab="ai">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.7 4.6L18 9.5l-4.3 1.9L12 16l-1.7-4.6L6 9.5l4.3-1.9z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z"/></svg>
+      <span>IA</span>
+    </button>
+    <button class="nav" data-tab="advanced">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.09A1.7 1.7 0 0 0 9.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 5.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H4v-4h.09A1.7 1.7 0 0 0 5.6 9.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 10 5.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V4h4v.09a1.7 1.7 0 0 0 .6 1.51 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 10c.1.37.31.7.6 1 .3.28.68.42 1.1.4h.09v4h-.09a1.7 1.7 0 0 0-1.7-.4z"/></svg>
+      <span>Avançado</span>
+    </button>
+  </nav>
+
+  <script src="options.js"></script>
+</body>
+</html>

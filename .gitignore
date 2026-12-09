@@ -1,0 +1,10 @@
+# Snoop Blocker - extensao Chrome/Edge (Manifest V3)
+node_modules/
+*.log
+keystore/
+keystore.properties
+*.pem
+*.key
+dist/
+.DS_Store
+Thumbs.db

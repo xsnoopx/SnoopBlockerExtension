@@ -1,0 +1,107 @@
+! Snoop Blocker — always-on base rules
+! Kept small and conservative: these load before any list and never depend on
+! the 30k static budget of the compiled lists.
+
+! --- AntiAdBlock Core (fcportables.com and any site using the same loader) ---
+||z9snqc.fcportables.com^$script
+||antiadblockcore.com^$script
+/^https?:\/\/(?:www\.)?fcportables\.com\/[a-z0-9]{6}\/[^\/?#]*[a-f0-9]{16}/$script
+
+! --- Core ad and tracking endpoints ---
+||doubleclick.net^
+||googlesyndication.com^
+||googleadservices.com^
+||adservice.google.com^
+||google-analytics.com^
+||googletagmanager.com^
+||googletagservices.com^
+||scorecardresearch.com^
+||quantserve.com^
+||hotjar.com^
+||mouseflow.com^
+||fullstory.com^
+||clarity.ms^
+||segment.io^
+||segment.com^
+||mixpanel.com^
+||amplitude.com^
+||branch.io^
+||appsflyer.com^
+||adjust.com^
+||kochava.com^
+||taboola.com^
+||outbrain.com^
+||criteo.com^
+||criteo.net^
+||adnxs.com^
+||rubiconproject.com^
+||pubmatic.com^
+||openx.net^
+||casalemedia.com^
+||smartadserver.com^
+||33across.com^
+||sharethrough.com^
+||teads.tv^
+||yieldmo.com^
+||gumgum.com^
+||indexww.com^
+||lijit.com^
+||rlcdn.com^
+||sitescout.com^
+||tremorhub.com^
+||zemanta.com^
+
+! --- Consent / cookie banners (cosmetic, conservative) ---
+##.cc-window
+##.cookie-consent
+##.cookie-banner
+##.cookie-notice
+##.cookie-popup
+##.cookie-wall
+##.gdpr-banner
+##.onetrust-banner-sdk
+##.onetrust-pc-dark-filter
+##.qc-cmp2-container
+##.qc-cmp2-ui
+##.didomi-popup-container
+##.didomi-notice
+##.fc-consent-root
+##.fc-dialog-overlay
+##.cmplz-cookiebanner
+##.cli-modal-backdrop
+##.iubenda-cs-container
+##.borlabs-cookie
+##.eupopup-container
+##.js-cookie-consent
+##.cookiealert
+##.cookie-alert
+##.cookieconsent
+##.CookieConsent
+##.cookies-popup
+##.cc-banner
+##.cookie-bar
+##.cookie-consent-banner
+##.consent-banner
+##.cmp-banner
+##.sp_message_container
+
+! --- Common anti-adblock bait made harmless (cosmetic only) ---
+##.adsbox
+##.ad-placeholder
+##.adblock-notice
+##.adblocker-detected
+##.antiadblock
+##.anti-adblock
+##.adblocker-warning
+
+! --- YouTube: promo Premium / upsell / aviso de adblock (cosmetico) ---
+! O dialogo do Premium fica dentro de ytd-popup-container; esconder o container
+! remove junto o backdrop escuro que ficaria bloqueando os cliques.
+youtube.com##yt-upsell-dialog-renderer
+youtube.com##tp-yt-paper-dialog:has(yt-upsell-dialog-renderer)
+youtube.com##ytd-popup-container:has(yt-upsell-dialog-renderer)
+youtube.com##ytd-enforcement-message-view-model
+youtube.com##ytd-popup-container:has(ytd-enforcement-message-view-model)
+youtube.com##yt-mealbar-promo-renderer
+youtube.com##ytd-mealbar-promo-renderer
+youtube.com##ytd-popup-container:has(yt-mealbar-promo-renderer)

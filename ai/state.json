@@ -1,0 +1,13 @@
+{
+  "filters": [
+    "||z9snqc.fcportables.com^$script",
+    "||antiadblockcore.com^$script"
+  ],
+  "cosmetic": [
+    "fcportables.com##.adblock-notice"
+  ],
+  "allowlist": [],
+  "enableRulesets": [],
+  "disableRulesets": [],
+  "updatedAt": "2026-11-15T00:00:00.000Z"
+}
